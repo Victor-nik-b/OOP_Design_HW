@@ -6,57 +6,26 @@ import org.junit.jupiter.api.Assertions;
 public class RadioTest {
 
     @Test
-    public void shouldSetCurrentVolume() {
-        Radio volume = new Radio();
-        volume.setCurrentVolume(25);
+    public void shouldTestStationDefUpperLimit() {
+        Radio station = new Radio();
 
-        int expected = 25;
-        int actual = volume.getCurrentVolume();
-        Assertions.assertEquals(expected, actual);
-
+        Assertions.assertEquals(9, station.getStationUpperLimit());
+        Assertions.assertEquals(0, station.getCurrentStation());
     }
 
     @Test
-    public void shouldChangeUpCurrentVolume() {
-        Radio volume = new Radio();
-        volume.setCurrentVolume(100);
+    public void shouldSetStationUpperLimit() {
+        Radio station = new Radio(19);
 
-        int expected = 100;
-        int actual = volume.getCurrentVolume();
-        Assertions.assertEquals(expected, actual);
-    }
-
-    @Test
-    public void shouldTestVolumeUpperLimit() {
-        Radio volume = new Radio();
-        volume.setCurrentVolume(100);
-        volume.setCurrentVolume(101);
-
-        int expected = 100;
-        int actual = volume.getCurrentVolume();
-        Assertions.assertEquals(expected, actual);
-    }
-
-    @Test
-    public void shouldTestVolumeLowerLimit() {
-        Radio volume = new Radio();
-        volume.setCurrentVolume(0);
-        volume.setCurrentVolume(-1);
-
-        int expected = 0;
-        int actual = volume.getCurrentVolume();
-        Assertions.assertEquals(expected, actual);
+        Assertions.assertEquals(19, station.getStationUpperLimit());
+        Assertions.assertEquals(0, station.getCurrentStation());
     }
 
     @Test
     public void shouldSetCurrentStation() {
         Radio station = new Radio();
-        station.setCurrentStation(0);
 
-        int expected = 0;
-        int actual = station.getCurrentStation();
-        Assertions.assertEquals(expected, actual);
-
+        Assertions.assertEquals(0, station.getCurrentStation());
     }
 
     @Test
@@ -65,20 +34,122 @@ public class RadioTest {
         station.setCurrentStation(9);
         station.setCurrentStation(10);
 
-        int expected = 0;
-        int actual = station.getCurrentStation();
-        Assertions.assertEquals(expected, actual);
+        Assertions.assertEquals(0, station.getCurrentStation());
     }
 
     @Test
-    public void shouldTestStationLowerLimit() {
+    public void shouldTestStationDefLowerLimit() {
         Radio station = new Radio();
         station.setCurrentStation(0);
         station.setCurrentStation(-1);
 
-        int expected = 9;
-        int actual = station.getCurrentStation();
-        Assertions.assertEquals(expected, actual);
+        Assertions.assertEquals(9, station.getCurrentStation());
+    }
+
+    @Test
+    public void shouldTestStationLowerLimit() {
+        Radio station = new Radio(19);
+        station.setCurrentStation(0);
+        station.changeStationDown(-1);
+
+        Assertions.assertEquals(19, station.getCurrentStation());
+    }
+
+
+    @Test
+    public void shouldIncreaseCurrentStation() {
+        Radio station = new Radio();
+        station.setCurrentStation(4);
+        station.changeStationUp(+1);
+
+        Assertions.assertEquals(5, station.getCurrentStation());
+    }
+
+    @Test
+    public void shouldDecreaseCurrentStation() {
+        Radio station = new Radio();
+        station.setCurrentStation(5);
+        station.changeStationDown(-1);
+
+        Assertions.assertEquals(4, station.getCurrentStation());
+    }
+
+    @Test
+    public void shouldChangeCurrentStationToNine() {
+        Radio station = new Radio();
+        station.setCurrentStation(0);
+        station.changeStationDown(-1);
+
+        Assertions.assertEquals(9, station.getCurrentStation());
+    }
+
+    @Test
+    public void shouldChangeCurrentStationToNineTeen() {
+        Radio station = new Radio(19);
+        station.setCurrentStation(0);
+        station.changeStationDown(-1);
+
+        Assertions.assertEquals(19, station.getCurrentStation());
+    }
+
+    @Test
+    public void shouldChangeCurrentStationToZero() {
+        Radio station = new Radio();
+        station.setCurrentStation(9);
+        station.changeStationUp(1);
+
+        Assertions.assertEquals(0, station.getCurrentStation());
+    }
+
+    @Test
+    public void shouldGetCurrentVolume() {
+        Radio volume = new Radio();
+
+        Assertions.assertEquals(25, volume.getCurrentVolume());
+    }
+
+    @Test
+    public void shouldChangeUpCurrentVolume() {
+        Radio volume = new Radio();
+        volume.setCurrentVolume(100);
+
+        Assertions.assertEquals(100, volume.getCurrentVolume());
+    }
+
+    @Test
+    public void shouldKeepCurrentVolumeAt100() {
+        Radio volume = new Radio();
+        volume.setCurrentVolume(100);
+        volume.setCurrentVolume(101);
+
+        Assertions.assertEquals(100, volume.getCurrentVolume());
+    }
+
+    @Test
+    public void shouldKeepCurrentVolumeAt0() {
+        Radio volume = new Radio();
+        volume.setCurrentVolume(0);
+        volume.setCurrentVolume(-1);
+
+        Assertions.assertEquals(0, volume.getCurrentVolume());
+    }
+
+    @Test
+    public void shouldTestVolumeUpperLimit() {
+        Radio volume = new Radio();
+        volume.setCurrentVolume(100);
+        volume.increaseVolume(+1);
+
+        Assertions.assertEquals(100, volume.getCurrentVolume());
+    }
+
+    @Test
+    public void shouldTestVolumeLowerLimit() {
+        Radio volume = new Radio();
+        volume.setCurrentVolume(0);
+        volume.decreaseVolume(-1);
+
+        Assertions.assertEquals(0, volume.getCurrentVolume());
     }
 
     @Test
@@ -87,22 +158,7 @@ public class RadioTest {
         volume.setCurrentVolume(49);
         volume.increaseVolume(1);
 
-        int expected = 50;
-        int actual = volume.getCurrentVolume();
-        Assertions.assertEquals(expected, actual);
-
-    }
-
-    @Test
-    public void shouldNotIncreaseCurrentVolumeAtUpperLimit() {
-        Radio volume = new Radio();
-        volume.setCurrentVolume(100);
-        volume.increaseVolume(1);
-
-        int expected = 100;
-        int actual = volume.getCurrentVolume();
-        Assertions.assertEquals(expected, actual);
-
+        Assertions.assertEquals(50, volume.getCurrentVolume());
     }
 
     @Test
@@ -111,9 +167,7 @@ public class RadioTest {
         volume.setCurrentVolume(49);
         volume.decreaseVolume(-1);
 
-        int expected = 48;
-        int actual = volume.getCurrentVolume();
-        Assertions.assertEquals(expected, actual);
+        Assertions.assertEquals(48, volume.getCurrentVolume());
 
     }
 
@@ -123,53 +177,7 @@ public class RadioTest {
         volume.setCurrentVolume(0);
         volume.decreaseVolume(-1);
 
-        int expected = 0;
-        int actual = volume.getCurrentVolume();
-        Assertions.assertEquals(expected, actual);
-    }
-
-    @Test
-    public void shouldIncreaseCurrentStation() {
-        Radio station = new Radio();
-        station.setCurrentStation(4);
-        station.changeStationUp(+1);
-
-        int expected = 5;
-        int actual = station.getCurrentStation();
-        Assertions.assertEquals(expected, actual);
-    }
-
-    @Test
-    public void shouldChangeCurrentStationToZero() {
-        Radio station = new Radio();
-        station.setCurrentStation(9);
-        station.changeStationUp(+1);
-
-        int expected = 0;
-        int actual = station.getCurrentStation();
-        Assertions.assertEquals(expected, actual);
-    }
-
-    @Test
-    public void shouldDecreaseCurrentStation() {
-        Radio station = new Radio();
-        station.setCurrentStation(5);
-        station.changeStationDown(-1);
-
-        int expected = 4;
-        int actual = station.getCurrentStation();
-        Assertions.assertEquals(expected, actual);
-    }
-
-    @Test
-    public void shouldChangeCurrentStationToNine() {
-        Radio station = new Radio();
-        station.setCurrentStation(0);
-        station.changeStationDown(-1);
-
-        int expected = 9;
-        int actual = station.getCurrentStation();
-        Assertions.assertEquals(expected, actual);
+        Assertions.assertEquals(0, volume.getCurrentVolume());
     }
 
 }
